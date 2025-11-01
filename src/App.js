@@ -1,25 +1,41 @@
-import logo from './logo.svg';
+import React, { useEffect, useState } from 'react';
+import TaskForm from './components/TaskForm';
+import TaskList from './components/TaskList';
+import Insights from './components/Insights';
+import { fetchTasks, fetchInsights } from './api';
+
 import './App.css';
 
-function App() {
+export default function App() {
+  const [tasks, setTasks] = useState([]);
+  const [insights, setInsights] = useState(null);
+
+  async function load() {
+    const t = await fetchTasks();
+    setTasks(t.tasks || []);
+    const i = await fetchInsights();
+    setInsights(i);
+  }
+
+  useEffect(() => { load(); }, []);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
+    <div className="container">
+      <header className="header">
+        <h1>Task Tracking App</h1>
+        <div className="small">Backend: http://localhost:5000</div>
       </header>
+
+      <div className="row">
+        <div className="left">
+          <TaskForm onCreated={load} />
+          <TaskList tasks={tasks} onUpdated={load} />
+        </div>
+        <aside className="right">
+          <Insights data={insights} refresh={load} />
+        </aside>
+      </div>
+
     </div>
   );
 }
-
-export default App;

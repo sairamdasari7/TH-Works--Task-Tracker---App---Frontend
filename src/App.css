@@ -1,38 +1,123 @@
-.App {
-  text-align: center;
+:root {
+  --bg: #f4f6fb;
+  --card: #fff;
+  --muted: #666;
+  --accent: #2b6ef6;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  padding: 20px;
+  color: #222;
 }
 
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.header {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
 }
 
-.App-link {
-  color: #61dafb;
+.row {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+.left {
+  flex: 2;
+}
+
+.right {
+  flex: 1;
+  min-width: 220px;
+}
+
+.card {
+  background: var(--card);
+  padding: 12px;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(27, 31, 45, 0.06);
+  margin-bottom: 12px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 6px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+}
+
+button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-muted {
+  background: #e6ecff;
+  color: #213;
+  margin-left: 8px;
+}
+
+.task {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.task:last-child {
+  border-bottom: none;
+}
+
+.small {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.summary {
+  background: #fbfbff;
+  padding: 8px;
+  border-radius: 6px;
+  border: 1px solid #eef2ff;
+}
+
+.error {
+  color: #d33;
+  margin-top: 8px;
+}
+
+.footer {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 18px;
+}
+
+@media (max-width: 780px) {
+  .row {
+    flex-direction: column;
   }
-  to {
-    transform: rotate(360deg);
+
+  .right {
+    order: -1;
   }
 }
